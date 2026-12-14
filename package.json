@@ -1,0 +1,64 @@
+{
+  "name": "ruijie-ipv6-monitor",
+  "version": "1.0.0",
+  "description": "锐捷 Reyee 路由器 IPv6 监测与自愈工具",
+  "main": "main.js",
+  "author": "",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "cli": "node monitor.js",
+    "build": "electron-builder --win --x64 --publish never",
+    "build:portable": "electron-builder --win portable --x64 --publish never",
+    "build:nsis": "electron-builder --win nsis --x64 --publish never",
+    "pack": "electron-builder --win --dir --publish never"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.ruijie.ipv6-monitor",
+    "productName": "RuijieIPv6Monitor",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer.js",
+      "index.html",
+      "ruijie.js",
+      "ipv6-service.js",
+      "autostart.js",
+      "monitor.js",
+      "config.json",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "${productName}-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "锐捷 IPv6 监控"
+    },
+    "portable": {
+      "artifactName": "${productName}-${version}-portable.${ext}"
+    },
+    "asar": true
+  }
+}

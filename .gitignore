@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/*.blockmap
+
+# Runtime data
+logs/
+data/
+*.log
+
+# Local config (contains your router address / SN / password)
+config.local.json
+
+# Dev screenshots & helper scripts
+ui*.png
+shot*.js
+mask_ip.py
+
+# OS / editor
+Thumbs.db
+.DS_Store
+.vscode/

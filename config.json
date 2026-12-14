@@ -1,0 +1,9 @@
+{
+  "base": "http://192.168.1.1",
+  "sn": "YOUR_DEVICE_SN",
+  "password": "YOUR_ADMIN_PASSWORD",
+  "offWaitMs": 20000,
+  "pdWaitMs": 90000,
+  "pollIntervalMs": 5000,
+  "maxRepairAttempts": 2
+}
