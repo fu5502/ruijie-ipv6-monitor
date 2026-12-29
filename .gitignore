@@ -12,6 +12,7 @@ data/
 
 # Local config (contains your router address / SN / password)
 config.local.json
+config.json
 
 # Dev screenshots & helper scripts
 ui*.png

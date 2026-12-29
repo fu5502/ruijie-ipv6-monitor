@@ -70,7 +70,7 @@ function pickLocalIpv6(local, prefix) {
   const addrs = local.addresses.filter(a => !a.startsWith('fc') && !a.startsWith('fd') && !a.startsWith('fe80'));
   if (!addrs.length) return '';
   if (prefix) {
-    // PD 前缀形如 240e:36f:43c:ae00::/60 → 取前 3 段做匹配
+    // PD 前缀形如 2001:db8:1234:5600::/60 → 取前 3 段做匹配
     const head = String(prefix).split('/')[0].split(':').slice(0, 3).join(':');
     const hit = addrs.find(a => a.startsWith(head));
     if (hit) return hit;

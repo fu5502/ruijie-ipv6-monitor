@@ -90,11 +90,23 @@ npm run build:nsis       # 安装包
 └── config.json        # 配置文件（占位符，需自行填写）
 ```
 
+## 排障案例与交接文档（2026-12-29 同步）
+
+真实环境下的 IPv6 排障与修复记录，已脱敏（所有 IP、MAC、前缀、域名、凭据、管理路径均替换为占位符或 RFC 3849 文档前缀）：
+
+| 文档 | 内容 |
+|---|---|
+| [`docs/EG105GW-IPv6-handoff.md`](docs/EG105GW-IPv6-handoff.md) | EG105GW 交接文档：开发者模式 SSH、IPv6 入站放行、重拨 hotplug 修复、DAD 抢答根因与 VLAN 隔离根治、持久化核实与回退方法 |
+| [`docs/EG105GW-IPv6-verification-2026-12-29.md`](docs/EG105GW-IPv6-verification-2026-12-29.md) | 完整验证报告：抓包证据、变更清单、9 项逐项验证结果、重启复测命令与回滚 |
+
+**核心结论**：部分 Reyee 设备自身会在 PPPoE 重拨后不把新 PD 前缀地址挂到 `br-lan`，导致 dnsmasq 继续发旧前缀；本工具通过管理 API 关/开 WAN IPv6 触发重新协商来缓解。而「客户端频繁无 IPv6」还可能是**同广播域内其他设备开启 ND 代理、抢答所有 IPv6 DAD NS**，使手机 SLAAC 地址 DAD 失败——这种情况只需把该设备二层隔离（独立 VLAN + 纯 IPv4 网段），给它分配或不分配 IPv6 都无效。
+
 ## 注意事项
 
 - 仅在 **锐捷 Reyee OS** 固件上测试通过，其他型号 / 固件版本不保证可用
 - 写配置会触发 WAN 口短暂重连，请勿在业务高峰期手动触发
-- 请妥善保管 `config.json`，它包含你的路由器密码，**不要提交到公开仓库**（已加入 `.gitignore` 建议）
+- 请妥善保管 `config.json`，它包含你的路由器密码，**不要提交到公开仓库**（已加入 `.gitignore`）
+- `docs/` 中的案例为脱敏记录，占位符（如 `<ROUTER_IP>`、`<ROGUE_MAC>`、`2001:db8:...`）需按实际环境替换
 
 ## License
 
