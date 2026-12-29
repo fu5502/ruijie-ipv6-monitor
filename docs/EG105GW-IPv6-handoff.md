@@ -83,6 +83,10 @@
 - 正常启动不会触发 `firstboot`；仅 `is_recoveryed=1` 或 `/etc/config/network` 丢失时 `zzz_system_recovery_init` 才恢复出厂。
 - **未做实际冷重启/断电验证**（用户纪律：不擅自重启设备）；重启后按验证报告第 6 节清单复测。
 - **恢复出厂或刷固件会清空 overlay**，上述全部失效，禁止恢复出厂。
+- **固件升级（sysupgrade / rg-upgrade）的保留行为（2026-12-29 实测 `sysupgrade -l`）**：
+  - 保留：`/etc/config/network`、`dhcp`、`firewall`（通过 `opkg list-changed-conffiles` 备份恢复），即 VLAN 234 隔离、纯 IPv4 池、防火墙规则不丢。
+  - 保留：已将 `/etc/hotplug.d/iface/99-ipv6-ra-fix` 写入 `/etc/sysupgrade.conf`（备份 `sysupgrade.conf.bak-20261229`），`sysupgrade -l` 已从 79 项变为 81 项并包含该脚本。
+  - **会丢**：`/etc/init.d/dnsmasq`（RA 30 秒改动回退为默认 450~600 秒，需重新执行一行 sed）；`/etc/rc.local`（`sysupgrade` 的 `add_uci_conffiles` 用 `grep -vE` 硬性排除 `rc.local`，写进 sysupgrade.conf 也无效）→ 升级后开发者模式 SSH 重启会关闭，需重新连点版本号开启并重写 rc.local。
 
 ### 3.2 回退与操作注意
 
